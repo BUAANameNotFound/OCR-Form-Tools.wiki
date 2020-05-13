@@ -1,7 +1,8 @@
 Welcome to the OCR-Form-Tools wiki!
 
 ### 代码规范
-[前端](https://github.com/BUAANameNotFound/OCR-Form-Tools/blob/master/CONTRIBUTING.md)
+前端：[微软规范](https://github.com/BUAANameNotFound/OCR-Form-Tools/blob/master/CONTRIBUTING.md)
+<br/>
 后端：使用python开发，遵循pylint规范
 
 ### 项目管理
