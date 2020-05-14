@@ -1,4 +1,5 @@
 ## Commit Message Guidelines
+> 选自 [微软规范](https://github.com/BUAANameNotFound/OCR-Form-Tools/blob/master/CONTRIBUTING.md)
 
 We have adopted standards similar to [Angular](https://github.com/angular/angular/blob/master/CONTRIBUTING.md#commit) for how our git commit messages should be formatted. This leads to more readable messages, which are easier to follow when looking through the project history. Those messages are used to generate the [change log](CHANGELOG.md).
 
