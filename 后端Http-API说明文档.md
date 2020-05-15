@@ -14,7 +14,7 @@
 
 **注**：所有的方法都必须传递路径参数，否则会返回**400**的错误码
 
-e.g. : lyniupi.azurewebsites.net/api/UpLoadJson?path=< project path >
+> e.g. : lyniupi.azurewebsites.net/api/UpLoadJson?path=< project path >
 
 ------
 
