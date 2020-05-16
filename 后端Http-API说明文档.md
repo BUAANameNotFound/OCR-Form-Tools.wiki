@@ -30,3 +30,16 @@
 
   > 1. < AccountName >.azurewebsites.net/api/Generate?path=< project path>&genNum=< number >  生成number个PDF文档和对应的Json文件
   > 2. < AccountName >.azurewebsites.net/api/Generate?path=< project path>  默认生成5个PDF文档和5个对应Json文件
+
+## 后端文件结构
+-container
+---|type1
+------|file1
+------|file2
+---|type2
+------|file1
+------|file2
+---|type3
+------|file1
+------|file2
+---|*.fott
