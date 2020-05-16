@@ -33,13 +33,23 @@
 
 ## 后端文件结构
 -container
+
 ---|type1
+
 ------|file1
+
 ------|file2
+
 ---|type2
+
 ------|file1
+
 ------|file2
+
 ---|type3
+
 ------|file1
+
 ------|file2
+
 ---|*.fott
