@@ -27,7 +27,45 @@ Azure Python开发的好处是不需要自己解析Request的Header、body等等
 - Node.js: Windows下npm需要——[下载](https://nodejs.org/en/about/releases/)
 - Python 3.8，Python 3.7，Python 3.6均可。但是笔者强烈建议使用Python 3.6，笔者在开发期间遇到了各种无法调试的Bug，原因大概是因为pylint以及python版本导致的谜之BUG，但是换成了3.6后暂时清爽。不过如果你使用较高版本没有问题，那么说明BUG已经被修复了，自然是最好的
 - VS Code
+- VS Code的Python extension插件
+- VS Code的Azure Functions extension插件
+- VS Code的Azure Storage extension插件 （仅限需要使用Azure Storage）
+- Azure Storage Explorer （仅限需要使用Azure Storage）
 
+> 可以看到需要配置的环境还是很多的，VS Studio可能就省心很多了，下载对应的包就可以
+
+#### 1. 创建项目
+在VS Code的左边栏会有Azure的标志，点击即可创建，第一次需要登录Azure account
+创建过程有很多选择：
+- 语言——笔者选择 `Python`
+- 选择Python解释器: 这个解释器用来创建项目的虚环境 `**.venv**` ，这里需要注意的是，Python解释器的版本决定虚环境Python的版本
+- 选择模板——这里选择 `Http trigger`
+- 给函数命名
+- 认证级别——选择 `Anonymous` （匿名）即可
+- 选择怎么打开项目——选择 `Add to workspace` 添加到工作区
+
+#### 2. 在本地运行
+- 按 `F5` 运行
+- 运行成功会会出现下面的图片
+  <div align="left"><img src="https://docs.microsoft.com/en-us/azure/includes/media/functions-run-function-test-local-vs-code/functions-vscode-f5.png" alt="drawing" width="800"></div>
+
+- 使用浏览器访问链接即可
+
+#### 3. 把代码推送到Azure上
+
+在VS Code的Azure插件处登录，然后点击部署按钮：
+<div align="left"><img src="https://docs.microsoft.com/en-us/azure/includes/media/functions-publish-project-vscode/function-app-publish-project.png" alt="drawing" width="600"></div>
+
+在VS Code出现的提示中选择：
+- 选择推送代码的文件夹
+- 选择Azure Storage的订阅（需要先申请一个订阅）
+- 选择Azure的Functions App，这里点击 `+ create new Function App`
+- 给Functions App起名字
+- 选择运行时版本——云端运行代码版本，应与你开发代码的Python版本一致
+- 选择部署的地区——这里直接选择东亚 `East Aisa`
+
+等待部署成功后，点击view output即可看到云端部署的代码的链接，使用浏览器就可以访问函数！
+<div align="left"><img src="https://docs.microsoft.com/en-us/azure/includes/media/functions-publish-project-vscode/function-create-notifications.png" alt="drawing" width="600"></div>
 
 ## azure 
 
