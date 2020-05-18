@@ -71,28 +71,65 @@ Azure Python开发的好处是不需要自己解析Request的Header、body等等
 
 代码部署后，可以通过Azure Portal来查看并且监视函数的运行情况，通常也可以用来进行DeBug。
 
-注：代码部署后，如果出现浏览器无法访问，是因为Azure 环境没有对外部链接开放认证，在portal中自己的Functions App下的 `CORS` 下配置允许访问的来源即可，一个常用的配置是全部位 `*`:
-<div align="left"><img src="https://raw" alt="drawing" width="600"></div>
+注：代码部署后，如果出现浏览器无法访问，是因为Azure 环境没有对外部链接开放认证，在portal中自己的Functions App下的 `CORS` 下配置允许访问的来源即可，一个常用的配置是直接置为 `*`:
+<div align="left"><img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/cors.jpg" alt="drawing" width="800"></div>
 
-## azure storage使用
+## Azure Storage使用
 
+Azure Functions的功能从某种意义上说很强大，但是同时也有一定的不方便性。如果想要在函数中操作文件等必须借助Azure Storage，因此下面简单介绍一下
 
-## 坑
-### 没有更新最新的azure core之前，VS Code会在调试的时候卡死，经常调试一次卡一次，体验极差，而且
-### Vs code 更新导致的插件不能用
-目前的解决方案：
+> 这里还有一个坑，笔者在后面会详细说明
 
+Azure Storage是一个存储的云服务，通过订阅可以很方便的上传和下载文档。其中存储对象分为四个类别：容器、共享文件、表、队列。
+每一个都有较为有趣的用法，大家可以自行探索一下，笔者只尝试过容器和队列，下面介绍一下：
 
-### 代码提醒
->~~pylint真是个弟弟，哦，或许是他和VS Code在一起的时候是个弟弟~~
-虽然因为Python语言本身的属性原因导致很多错误不会提醒，但是pycharm的那种体验是不可比拟的，
-因为Azure Functions独特的文件结构，在python中导入模块时是这样子的
-e.g.
+#### 队列
+上面我们简单说过Azure Functions的Http trigger是一个触发器，在接收到Http请求的时候会执行函数。这里可以给函数绑定一个 `队列` ，每一次函数触发执行时，都可以选择一部分信息传递给 `队列` ，可以用来记录一些信息，常常是log信息。
 
-强迫症玩家请卸载pylint，虽然不建议就是了，因为忽略掉这些问题，pylint还是有一点点的作用的。~~也可能是笔者用不来吧。~~
-### 本地调试的时候下载storage文件，第二次会因为套接字被使用而直接中断，只能够重新调试
-而且，每次下载后关闭调试后，得等一会才可以继续调试，否则也会出现套接字重用。
-笔者分析这一问题时因为本地调试的时候配置的环境只有一个套接字（但是总感觉不应该）然后导致第二次就错误，目前没找到解决办法
+当然，也可以在输入绑定一个 `队列` ，在函数每一次被触发时，从Storage给函数一个固定的文件当作函数输入，用来固定读取某些必须的文件信息。
+
+> [参考文档2](https://docs.microsoft.com/en-us/azure/azure-functions/functions-add-output-binding-storage-queue-vs-code?pivots=programming-language-python)
+
+#### 容器
+容器可以保存二进制文件，是主要的存储工具。容器的下一层是Blob，分为三种Block Blob、Page Blob、Append Blob，这里主要说明Block Blob。
+
+Azure Storage提供各种接口来上传和下载Blob，可以通过各种组合实现想要的逻辑，从笔者的使用感受来说，基本满足需求，但是有一些别扭倒是真的，可能也是微软独特的设计，笔者体会不太到。
+
+因为最近一两天微软更新了 `azure-storage-blob` 的Python包的版本，而且禁止了之前旧版本的下载，同时API全部换了一套（导致笔者得重构，真👍）。
+这里面最令笔者不理解的就是新版本对于Blob覆盖竟然没有支持，需要自己手动先删除再上传（还要注意文件不存在的异常），总之就是设计的很迷，不过上传和下载就到大大简化，而且类似Python的文件操作，比较容易上手。
+
+## 踩坑日记😥
+
+### 1. VS Code卡死
+4月份使用的时候，Azure Core插件有很严重的Bug，在使用VS Code的调试功能时经常会卡死，往往是调试一次卡一次，体验极差，不过最近更新的版本好像解决了这一问题，笔者目前只遇到过一两次，体验渐佳！
+
+### 2. VS Code更新导致Azure Functions插件的Json文件丢失而调试失败
+Azure Functions在本地运行时需要加载远程的配置信息，所以Json文件的丢失导致找不到然后去更新插件，可能因为笔者网络不好，每一次都失败。
+但是即使等待很长时间下载后安装也出现了问题。
+这个问题，笔者的解决方案是，手动下载插件，把里面的Json文件备份，每一次VS Code更新都把Json文件复制到对应的位置，比较蠢的办法，但是好用。在Google也没有找到类似的解决办法，所以就凑活着用了。
+
+### 3. 代码提醒
+>~~pylint真是个弟弟，哦，或许是他和VS Code在一起的时候是个弟弟，也或许是Azure Functions的原因~~
+
+虽然因为Python语言本身的属性原因导致很多错误不会提醒，但是和pycharm的那种体验是不可比拟的。
+同时Azure Functions独特的文件结构，在python中导入模块时是这样子的
+
+> [文件结构](https://docs.microsoft.com/en-us/azure/azure-functions/functions-reference-python#folder-structure)
+
+```
+from . import example #(explicit relative)
+from ..shared_code import my_first_helper_function #(explicit relative)
+```
+以上会被pylint认为是错误的，但是其实在azure环境下可以处理。
+
+所以，强迫症玩家请卸载pylint，虽然不建议就是了，因为忽略掉这些问题，pylint还是有一点点的作用的。~~也可能是笔者用不来吧。~~
+
+### 4. 套接字问题
+本地调试的时候下载storage文件，第二次会因为套接字被使用而直接中断，只能够重新调试。而且，每次下载后关闭调试后，得等一会才可以继续调试，否则也会出现套接字重用。
+笔者分析这一问题时因为本地调试的时候配置的环境只有一个套接字（但是总感觉不应该）然后导致第二次就错误。
+
+### 5. 版本更新
+猝不及防，以至于突然重构，但是笔者也认识到，开发过程中需要对自己使用的主要模块进行关注，注意其更新动向，这样在一定程度上可以避免这种问题。
 
 #### 吐槽
 - Google上的文档和相关参考较少，而且因为时效性的问题也往往无法解决问题
