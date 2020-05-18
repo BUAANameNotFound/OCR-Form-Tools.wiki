@@ -67,7 +67,14 @@ Azure Python开发的好处是不需要自己解析Request的Header、body等等
 等待部署成功后，点击view output即可看到云端部署的代码的链接，使用浏览器就可以访问函数！
 <div align="left"><img src="https://docs.microsoft.com/en-us/azure/includes/media/functions-publish-project-vscode/function-create-notifications.png" alt="drawing" width="600"></div>
 
-## azure 
+#### 4. [Azure portal](https://portal.azure.com/)
+
+代码部署后，可以通过Azure Portal来查看并且监视函数的运行情况，通常也可以用来进行DeBug。
+
+注：代码部署后，如果出现浏览器无法访问，是因为Azure 环境没有对外部链接开放认证，在portal中自己的Functions App下的 `CORS` 下配置允许访问的来源即可，一个常用的配置是全部位 `*`:
+<div align="left"><img src="https://raw" alt="drawing" width="600"></div>
+
+## azure storage使用
 
 
 ## 坑
