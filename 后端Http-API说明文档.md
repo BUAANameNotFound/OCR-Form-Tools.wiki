@@ -13,6 +13,7 @@
 | GET  | < AccountName >.azurewebsites.net/api/Generate?   | 生成PDF文档和Json文件 |
 | GET  | < AccountName >.azurewebsites.net/api/DownLoad?   | 下载生成的文件        |
 | GET  | < AccountName >.azurewebsites.net/api/DeletePro?  | 删除项目              |
+| GET  | < AccountName >.azurewebsites.net/api/FileControll? | 识别Json中text字段 |
 
 **注**：所有的方法都必须传递路径参数，否则会返回**400**的错误码
 
