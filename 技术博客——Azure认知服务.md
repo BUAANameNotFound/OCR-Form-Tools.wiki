@@ -72,6 +72,7 @@
 ​	文本分析资源的密钥和终结点是调用此API的必备条件，因此需要为其[创建 Azure 资源](https://docs.microsoft.com/zh-cn/azure/cognitive-services/cognitive-services-apis-create-account)。 然后[获取生成的密钥](https://docs.microsoft.com/zh-cn/azure/cognitive-services/cognitive-services-apis-create-account#get-the-keys-for-your-resource)，以便对请求进行身份验证。团队开发中我们使用的是同一个Azure账户，创建资源后即可在Azure门户中查找到相关密钥和终结点。
 
 ![1590129264268](C:\Users\IDEA\AppData\Roaming\Typora\typora-user-images\1590129264268.png)
+[新图片](images/key.png)
 
 ```python
 subscription_key = "<paste-your-text-analytics-key-here>"
