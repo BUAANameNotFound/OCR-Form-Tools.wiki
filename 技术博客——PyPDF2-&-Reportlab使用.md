@@ -103,7 +103,7 @@ c.save()
 
 生成结果：
 
-<div align="left"><img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/生成结果1.png" alt="drawing" width="800"></div>
+<div align="left"><img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/生成结果.png" alt="drawing" width="800"></div>
 
 ​		如图所示，可以通过canvas这个画布功能，生成pdf的文字，根据其中的一些调整位置的函数，可以把想要生成的文字放到不同位置，并且可以改变生成文字的字体大小、颜色、字体种类等。本项目中，需要生成姓名，性别，地址等文本，本功能都可以满足要求。
 
