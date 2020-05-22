@@ -17,11 +17,11 @@ print(page.extractText())
 
 识别实例：
 
-<div align="left">< img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/识别实例.png" alt="drawing" width="800"></div>
+<div align="left"><img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/识别实例.png" alt="drawing" width="800"></div>
 
 识别结果：
 
-<div align="left">< img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/识别结果.png" alt="drawing" width="800"></div>
+<div align="left"><img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/识别结果.png" alt="drawing" width="800"></div>
 
 ​		从上述实例中可以看出，比如date、电话号码等均被正确识别，但是也有一些内容是无法识别到的，比如字段名字。而上述内容几乎都是比较规整的，却没有识别出来，可见本功能的鲁棒性较差，仅能识别一些较为简单的pdf中的text内容。
 
