@@ -73,6 +73,7 @@
 
 ![1590129264268](C:\Users\IDEA\AppData\Roaming\Typora\typora-user-images\1590129264268.png)
 [新图片](images/key.png)
+<div align="left">< img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/key.png" alt="drawing" width="800"></div>
 
 ```python
 subscription_key = "<paste-your-text-analytics-key-here>"
