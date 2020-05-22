@@ -166,7 +166,6 @@ entities = response.json()
   ![1590138124210](C:\Users\IDEA\AppData\Roaming\Typora\typora-user-images\1590138124210.png)
 
   一开始使用的是2.1版本，但是将其更新为3.0版本也并未解决此问题，所以目前采取的处理方式是一旦识别到"Location"即将其处理为"Address"。可能出现的问题是由于实体识别的粒度不够精细，导致表单生成数据不合理的问题。
-
-  #### 3.2安全性
+#### 3.2安全性
 
   ​	由于实体识别过程涉及到表单中真实姓名、地址、邮箱等信息，所以调用该API的安全性也是必须得考虑的问题，需要了解发送给认知服务的数据是如何处理的。通过查阅相关文档，微软认知服务对于数据的隐私和安全性有比较完善的保护体系，由 Azure 基础结构提供支持，提供了企业级的安全性、可用性、合规性及可管理性，可[参阅符合性产品/服务和隐私详细信息](https://azure.microsoft.com/zh-cn/support/legal/cognitive-services-compliance-and-privacy/)。[此文档](https://docs.microsoft.com/zh-cn/azure/cognitive-services/cognitive-services-security?tabs=command-line%2Ccsharp)概述了 Azure 认知服务安全的各个方面，例如使用传输层安全性、身份验证、安全配置敏感数据，以及客户密码箱客户数据访问，再加上密钥管理和身份验证等操作，提供了比较全面的隐私和安全保护。
