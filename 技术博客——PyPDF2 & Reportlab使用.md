@@ -17,11 +17,11 @@ print(page.extractText())
 
 识别实例：
 
-<div align="left">< img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/识别实例.png" alt="drawing" width="800"></div>
+<div align="left"><img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/识别实例.png" alt="drawing" width="800"></div>
 
 识别结果：
 
-<div align="left">< img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/识别结果.png" alt="drawing" width="800"></div>
+<div align="left"><img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/识别结果.png" alt="drawing" width="800"></div>
 
 ​		从上述实例中可以看出，比如date、电话号码等均被正确识别，但是也有一些内容是无法识别到的，比如字段名字。而上述内容几乎都是比较规整的，却没有识别出来，可见本功能的鲁棒性较差，仅能识别一些较为简单的pdf中的text内容。
 
@@ -42,13 +42,13 @@ output.close()
 
 合并实例：
 
-<div align="left">< img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/合并实例1.png" alt="drawing" width="800"></div>
+<div align="left"><img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/合并实例1.png" alt="drawing" width="800"></div>
 
-<div align="left">< img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/合并实例2.png" alt="drawing" width="800"></div>
+<div align="left"><img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/合并实例2.png" alt="drawing" width="800"></div>
 
 合并结果：
 
-<div align="left">< img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/合并结果.png" alt="drawing" width="800"></div>
+<div align="left"><img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/合并结果.png" alt="drawing" width="800"></div>
 
 ​		可以看出，本功能是直接将两个不同的pdf合并到一起，如果不设置page参数的话，就会将所选择的pdf按顺序把所有页合并，设置page参数之后可以选择部分合并。本功能主要用途在于需要批量合并某些同类型表格时，不需使用pdf合并工具一个个去点，省时省力。	
 
@@ -74,7 +74,7 @@ outputStream.close()
 
 添加结果：
 
-<div align="left">< img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/添加结果.png" alt="drawing" width="800"></div>
+<div align="left"><img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/添加结果.png" alt="drawing" width="800"></div>
 
 ​		上述添加水印的实例与合并pdf部分相同，故不作展示。可以看出，本功能是比较实用的。首先，对pdf自动化添加水印，可以使得pdf的版权轻松得到保护，其次，如果需要自动化修改pdf中的内容，可以通过添加水印的方式，直接覆盖原pdf的内容，达到修改的目的。
 
@@ -103,7 +103,7 @@ c.save()
 
 生成结果：
 
-<div align="left">< img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/生成结果1.png" alt="drawing" width="800"></div>
+<div align="left"><img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/生成结果1.png" alt="drawing" width="800"></div>
 
 ​		如图所示，可以通过canvas这个画布功能，生成pdf的文字，根据其中的一些调整位置的函数，可以把想要生成的文字放到不同位置，并且可以改变生成文字的字体大小、颜色、字体种类等。本项目中，需要生成姓名，性别，地址等文本，本功能都可以满足要求。
 
@@ -125,7 +125,7 @@ create_watermark('walker')
 
 生成结果：
 
-<div align="left">< img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/生成结果2.png" alt="drawing" width="800"></div>
+<div align="left"><img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/生成结果2.png" alt="drawing" width="800"></div>
 
 ​		如此，可以生成出常见的几何图形，经过组合可以变成各种形状，从而对pdf的生成有辅助作用。这其中最重要的作用就是生成白色图形进行文字覆盖，从而实现文字修改。
 
