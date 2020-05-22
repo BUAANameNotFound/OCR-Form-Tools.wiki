@@ -74,7 +74,6 @@
 
 <div align="left"><img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/key .png" alt="drawing" width="800"></div>
 
-<div align="left"><img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/cors.jpg" alt="drawing" width="800"></div>
 
 ```
 python
@@ -167,7 +166,7 @@ entities = response.json()
 
   [此文档](https://docs.microsoft.com/en-us/azure/cognitive-services/text-analytics/named-entity-types?tabs=general)写明了两个版本对实体识别类型的差异以及增加的功能。在API使用的过程中，我们想要实现将类似于"1020 Enterprise Way Sunnayvale, CA 87659"的文本段识别为"Address"，但是在实际调用过程中，该API将字段里的每个单词分离，分别识别为"Quantity","Location","Quantity"，并且自动忽略了"Enterprise Way"字段，无法实现地缘政治实体的识别，只能提取出位置信息。但是在在线体验网站上，却能将该字段整体识别为"Address":
 
-  ![1590138124210](C:\Users\IDEA\AppData\Roaming\Typora\typora-user-images\1590138124210.png)
+<div align="left"><img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/address.png" alt="drawing" width="800"></div>
 
   一开始使用的是2.1版本，但是将其更新为3.0版本也并未解决此问题，所以目前采取的处理方式是一旦识别到"Location"即将其处理为"Address"。可能出现的问题是由于实体识别的粒度不够精细，导致表单生成数据不合理的问题。
 #### 3.2安全性
