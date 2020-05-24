@@ -15,7 +15,7 @@
 | GET  | https://lyniupi.azurewebsites.net/api/DeletePro?  | 删除项目              |
 | GET  | https://lyceshi.azurewebsites.net/api/FileControll? | 识别Json中text字段 |
 | GET  | https://lyceshi.azurewebsites.net/api/ExcelVisual? | 下载预测结果的Excel |
-| GET  | https://lyceshi.azurewebsites.net/api/DownloadWorld |  下载展示html   |
+| GET  | https://lyceshi.azurewebsites.net/api/DownloadWorld? |  下载展示html   |
 
 **注**：所有的方法都必须传递路径参数，否则会返回**400**的错误码
 
