@@ -8,12 +8,14 @@
 
 | 方法 | API                                               | 功能                  |
 | ---- | ------------------------------------------------- | --------------------- |
-| POST | < AccountName >.azurewebsites.net/api/UpLoadJson? | 上传标注的Json文件    |
-| POST | < AccountName >.azurewebsites.net/api/UpLoadPdf?  | 上传PDF文件（多模式） |
-| GET  | < AccountName >.azurewebsites.net/api/Generate?   | 生成PDF文档和Json文件 |
-| GET  | < AccountName >.azurewebsites.net/api/DownLoad?   | 下载生成的文件        |
-| GET  | < AccountName >.azurewebsites.net/api/DeletePro?  | 删除项目              |
-| GET  | < AccountName >.azurewebsites.net/api/FileControll? | 识别Json中text字段 |
+| POST | https://lyniupi.azurewebsites.net/api/UpLoadJson? | 上传标注的Json文件    |
+| POST | https://lyniupi.azurewebsites.net/api/UpLoadPdf?  | 上传PDF文件（多模式） |
+| GET  | https://lyniupi.azurewebsites.net/api/Generate?   | 生成PDF文档和Json文件 |
+| GET  | https://lyniupi.azurewebsites.net/api/DownLoad?   | 下载生成的文件        |
+| GET  | https://lyniupi.azurewebsites.net/api/DeletePro?  | 删除项目              |
+| GET  | https://lyceshi.azurewebsites.net/api/FileControll? | 识别Json中text字段 |
+| GET  | https://lyceshi.azurewebsites.net/api/ExcelVisual? | 下载预测结果的Excel |
+| GET  | https://lyceshi.azurewebsites.net/api/DownloadWorld |  下载展示html   |
 
 **注**：所有的方法都必须传递路径参数，否则会返回**400**的错误码
 
