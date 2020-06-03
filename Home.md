@@ -20,3 +20,7 @@
 - [博客2——Azure认知服务](https://github.com/BUAANameNotFound/OCR-Form-Tools/wiki/%E6%8A%80%E6%9C%AF%E5%8D%9A%E5%AE%A2%E2%80%94%E2%80%94Azure%E8%AE%A4%E7%9F%A5%E6%9C%8D%E5%8A%A1)
 - [博客3——PyPDF2 & Reportlab开发](https://github.com/BUAANameNotFound/OCR-Form-Tools/wiki/%E6%8A%80%E6%9C%AF%E5%8D%9A%E5%AE%A2%E2%80%94%E2%80%94PyPDF2-&-Reportlab%E4%BD%BF%E7%94%A8)
 - [博客4——React+Redux框架开发](https://github.com/BUAANameNotFound/OCR-Form-Tools/wiki/%E6%8A%80%E6%9C%AF%E5%8D%9A%E5%AE%A2%E2%80%94%E2%80%94%E5%89%8D%E7%AB%AF)
+
+其他
+- [规范]()
+- [后端API文档]()
