@@ -22,5 +22,5 @@
 - [博客4——React+Redux框架开发](https://github.com/BUAANameNotFound/OCR-Form-Tools/wiki/%E6%8A%80%E6%9C%AF%E5%8D%9A%E5%AE%A2%E2%80%94%E2%80%94%E5%89%8D%E7%AB%AF)
 
 其他
-- [规范]()
+- [规范](https://github.com/BUAANameNotFound/OCR-Form-Tools/wiki/GitHub-commit%E8%A7%84%E8%8C%83)
 - [后端API文档]()
