@@ -12,7 +12,7 @@
 - [Alpha阶段使用说明（中文）](https://github.com/BUAANameNotFound/OCR-Form-Tools/wiki/%E9%A1%B9%E7%9B%AE%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E2%80%94%E2%80%94%E4%B8%AD%E6%96%87%E7%89%88)
 - [Alpha阶段使用说明（英文）](https://github.com/BUAANameNotFound/OCR-Form-Tools/wiki/%E9%A1%B9%E7%9B%AE%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E2%80%94%E2%80%94%E8%8B%B1%E6%96%87%E7%89%88)
 - [Beta阶段发布声明]()
-- [Beta阶段测试报告]()
+- [Beta阶段测试报告](https://github.com/BUAANameNotFound/OCR-Form-Tools/wiki/Beta%E9%98%B6%E6%AE%B5%E6%B5%8B%E8%AF%95%E6%8A%A5%E5%91%8A)
 - [Beta阶段使用说明](https://github.com/BUAANameNotFound/OCR-Form-Tools/wiki/Beta%E9%98%B6%E6%AE%B5%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E6%96%87%E6%A1%A3)
 
 技术博客篇
