@@ -14,7 +14,7 @@ There are several reasons for this:
 - As a recognized object, a form has a certain uniqueness in its data -- ** users tend to only care about some fields in it, rather than the entire form **
 - Form recognition and OCR recognition is a certain gap, not completely consistent
 
-Note that there is a ** training ** process, which does not seem to be a convenient tool, and users will feel the inconvenience of operation.
+Note that there is a **training** process, which does not seem to be a convenient tool, and users will feel the inconvenience of operation.
 Therefore, our development is mainly aimed at this change!
 
 1. Training requires data, which in reality is often private and difficult to obtain, so data largely determines the outcome of training.
