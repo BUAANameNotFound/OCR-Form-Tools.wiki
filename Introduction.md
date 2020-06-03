@@ -3,67 +3,65 @@
 This project is based on Microsoft Fott tool, a tool for form processing, with form recognition and form generation two main functions.
 > [microsoft/OCR-Form-Tools](https://github.com/microsoft/OCR-Form-Tools)
 
-原项目的主要功能是
-- 标注表单
-- 训练识别模型
-- 使用训练好的模型处理表单
+The main function of the original project is:
+- label Form
+- train recognize model
+- process new forms with the trained model
 
-这样做的原因有这样几点：
+There are several reasons for this:
 
-- 通用的表单识别工具一般是对表单进行整体识别，为了使用识别后的数据，往往需要人工处理噪声数据
-- 表单作为被识别的对象，其数据具有一定的独特性————**用户往往只关心其中的某些字段，而不是整个表单**
-- 表单的识别和OCR识别是有一定的差距的，不完全一致
+- General form recognition tools generally recognize the form as a whole. In order to use the identified data, it is often necessary to manually process the noise data
+- As a recognized object, a form has a certain uniqueness in its data -- ** users tend to only care about some fields in it, rather than the entire form **
+- Form recognition and OCR recognition is a certain gap, not completely consistent
 
-注意到这里有**训练**这一过程，看起来不是一个便捷的工具应该有的，会使用户感受到操作不便。
-因此，我们的开发，主要是针对这一点做出改变！
+Note that there is a ** training ** process, which does not seem to be a convenient tool, and users will feel the inconvenience of operation.
+Therefore, our development is mainly aimed at this change!
 
-1. 训练需要数据，而真实情况中数据往往是隐私的，难以获得的，因此数据很大程度上决定训练的结果。
-我们一个主要功能就是生成表单数据，根据用户提供的模板和标注信息来大量生成表单。
+1. Training requires data, which in reality is often private and difficult to obtain, so data largely determines the outcome of training.
+One of our main functions is to generate form data, generating large Numbers of forms based on user-supplied templates and annotation information.
 
-   这一功能主要是针对科研工作者的需求。
+   This function is mainly aimed at the needs of researchers.
 
-2. 上面提到了训练过程，用户需要对训练的每一个表单进行标注以良好的训练模型，我们认为这对于用户是不友好的设计，因此在这方面做了较大的修改和补充，实现了两种崭新的训练方式，大大简化用户的工作。
+2. As mentioned above, users need to mark each form of training with a good training model. We think this is an unfriendly design for users, so we make great modifications and supplements in this aspect, realizing two brand-new training methods and greatly simplifying users' work.
    
-   项目到了这个阶段，用户已经可以扩大到学生以及职场人士，如果有大量的表单需要处理，只需要**简单**的训练过程，就可以使用，后续处理大量的表单
-3. 将模型的预测做成批量预测，以及提供预测结果数据的整理和可视化处理
+   At this stage of the project, users can be extended to students and professionals. If there is a large number of forms to be processed, you can use it with a simple ** * training process, and then deal with a large number of forms
+3. Make the prediction of the model into batch prediction, and provide the data collation and visual processing of the prediction results
    
-   这个功能也是为了大量表单的用户服务，批量预测可以减轻用户的使用负担，对结果的整理方便导出使用，结果可视化使得数据特征更清晰可见，方便用户从多个维度了解数据。
+   This function is also for the user service of a large number of forms. Batch prediction can reduce the user's burden of use. The collation of results is convenient for export and use.
 
-## 功能
+## Features
 
-### 表单识别
+### Form Recognizer
 
-#### 1. 用户上传空白模板
-用户需要上传一个pdf模板，并且标自己需要训练的数据位置和属性；
-工具会在后台自动生成训练数据并且训练，之后用户只需要上传待预测文档使用即可！
+#### 1. Users upload blank templates
+Users need to upload a PDF template and label the data location and attributes they need to train.
+The tool will automatically generate training data and train in the background, after which the user only needs to upload the document to be predicted for use!
 
-#### 2. 用户上传5个有数据的表单
-用户需要上传至少5个填好数据的pdf文档，不需要进行任何标注工作，后端会自动比较和解析数据，生成训练数据并且训练模型，
-之后用户只需要上传待预测文档使用即可！
+#### 2. Users upload five forms with data
+Users need to upload at least 5 PDF documents filled with data without any annotation. The back end will automatically compare and parse the data, generate training data and training model.
+After that, the user only needs to upload the document to be predicted for use!
 
-### 表单生成
+### Form generation
 
-用户只需要上传一个需要生成的pdf文件模板，并且标明自己需要的数据位置和属性，就可以生成所需的表单。
+The user simply uploads a PDF file template that needs to be generated and identifies the data location and properties they need to generate the form.
 
-我们对数据生成的位置做了一定程度的扰动，使得生成的数据更加真实。
+We make a certain degree of disturbance to the location of the data generation, which makes the generated data more real.
 
-目前后端数据库主要针对美国，但是通过更换数据库可以支持各个国家的表单信息生成。
+Currently, the back-end database is mainly for the United States, but by changing the database, you can support the generation of form information for each country.
 
-## 后端
+## Back-End
 
-### 关键问题
+### key issues
 
-本项目需要通过对PDF进行批量化生产，从而满足微软表单识别工具的训练需求。在训练阶段，是需要调用微软API对表单中用户所填写内容进行识别，并输出为相关数据的json，才可以开始训练。但识别表单的API有较大限制，比如会将表单内所有字全部识别、将本应属于同一字段的文本识别成不同字段（因为空隙较大或换行）等。所以就需要对识别出的多个json进行错误处理之后，再训练微软表单识别工具。
+This project needs to meet the training requirements of Microsoft's form recognition tools through mass production of PDF. In the training stage, it is necessary to call Microsoft API to identify the contents filled in by users in the form and output JSON as relevant data before training can begin. However, the API for identifying forms is more limited, such as recognizing all the words in a form, and recognizing text that should belong to the same field into different fields (because of large gaps or newlines). So you need to train Microsoft's form recognition tools after handling the identified multiple JSON errors.
 
-### 主要算法
+### The main algorithm
 
-由于训练数据通常以五个为一组，所以本算法的输入数据为不同数据填写的同一表单的json。根据先验知识，可以知道表单本身内容一定会被识别为完全一样的字段，所以通过对比多个json相同的字段，可以直接对本部分冗余内容进行去除。
+Since the training data is usually in a group of five, the input data of this algorithm is JSON of the same form filled in with different data. According to prior knowledge, it can be known that the content of the form itself must be recognized as identical fields, so by comparing the same fields of multiple JSON, the redundant content of this part can be directly removed.
+Second, bounding fields are included in JSON data with text bounding box, so they can easily get their font size and position in PDF. According to this idea, we can first compare the relative position of two texts and then compare the font size of the two texts to splice related content (assuming that the content of different fields is far apart or the font is far apart, which is true).
+But the Bounding box identified by Microsoft API under different fonts has great deviation, and this algorithm may fail to combine some bounding fields.
 
-其次是对字段的拼接，在json数据中，包含字段内容有文本的bounding box，所以可以比较轻易的获知文本的字体大小以及在pdf中的位置。根据这个思路，可以首先通过对比两个文本的相对位置，再对比两者字体大小，进行相关内容的拼接（这里假设不同字段的内容距离较远或字体差距较大，事实也是如此）。
-
-但由于不同字体下被微软API识别出的bounding box有较大偏差，本算法在某些字段会出现拼接失败的问题。
-
-### 实例
+### Example
 
 pdf1
 
@@ -85,37 +83,40 @@ json2
 
 <div align="left"><img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/image-20200601021428583.png" alt="drawing" width="600"></div>
 
-从json和各自的pdf对比知道，对于用户填写的内容，可能会被分成不同的部分，而对于表格中本来就存在的内容，一定会被识别为相同。所以根据这一特点，使用上述算法，得到如下结果。
+As you can see from json and the respective PDFS, what the user fills in May be divided into different sections, while what is already in the table must be recognized as the same. Therefore, according to this characteristic, using the above algorithm, the following results are obtained.
 
 <div align="left"><img src="https://raw.githubusercontent.com./wiki/BUAANameNotFound/OCR-FORM-Tools/images/image-20200601022046494.png" alt="drawing" width="600"></div>
 
-可以看到，第一个pdf中的地址内容被成功拼接，并且在查看json内容时，发现表格中原本存在的内容已经被删除，但由于不便展示，所以在此仅进行说明
+As you can see, the address content in the first PDF was successfully spliced together, and when viewing the JSON content, it was found that the original content in the table had been deleted. However, as it is not convenient to display, it is only explained here
 
-### 微软认知服务
-后端使用了微软的实体识别服务，用来识别字段中的实体，来构造用来训练的 `{key: value}` 。
-我们主要使用了Azure.CognitiveServices.TextAnalytics的Named Entity Recognition (NER)，
-参考文档：
-- [微软文档](https://docs.microsoft.com/en-us/azure/cognitive-services/text-analytics/named-entity-types?tabs=general)
+### Microsoft Cognitive Services
 
-- [API文档](https://westcentralus.dev.cognitive.microsoft.com/docs/services/TextAnalytics-v3-1-Preview-1/operations/Languages)
-## 使用方法介绍
+The back end USES Microsoft's entity recognition service to identify the entities in the field to construct `{key: value}` for training.
+We mainly use the Azure. CognitiveServices. TextAnalytics of Named Entity Recognition (NER).
 
-> 因为Azure账户需要使用Visa卡才可以注册，为了方便用户使用，我们在后端统一进行管理，前端使用时不需要注册，**开箱即用！轻松简单！**
+referenced document：
+- [Microsoft document](https://docs.microsoft.com/en-us/azure/cognitive-services/text-analytics/named-entity-types?tabs=general)
 
-支持三个模式
-- 原项目模式
-> [移步官方文档](https://github.com/microsoft/OCR-Form-Tools#using-labeling-tool)
+- [API document](https://westcentralus.dev.cognitive.microsoft.com/docs/services/TextAnalytics-v3-1-Preview-1/operations/Languages)
 
-- 空白模板模式
+## Usage
 
-> [移步alpha阶段说明文档](https://github.com/BUAANameNotFound/OCR-Form-Tools/wiki/%E9%A1%B9%E7%9B%AE%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E2%80%94%E2%80%94%E4%B8%AD%E6%96%87%E7%89%88)
+> Because Azure account can only be registered with Visa card, in order to facilitate the use of users, we manage in the back end, the front end does not need to register, ** out of the box! Easy and simple! **
 
-- 实体识别模式
-> [实体识别模式说明文档](https://github.com/BUAANameNotFound/OCR-Form-Tools/wiki/Beta%E9%98%B6%E6%AE%B5%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E6%96%87%E6%A1%A3)
+Support three modes
+- Original project mode
+> [official documentation](https://github.com/microsoft/OCR-Form-Tools#using-labeling-tool)
+
+- Blank template mode
+
+> [statement of Alpha](https://github.com/BUAANameNotFound/OCR-Form-Tools/wiki/%E9%A1%B9%E7%9B%AE%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E2%80%94%E2%80%94%E4%B8%AD%E6%96%87%E7%89%88)
+
+- Entity recognition mode
+> [statement of ER](https://github.com/BUAANameNotFound/OCR-Form-Tools/wiki/Beta%E9%98%B6%E6%AE%B5%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E6%96%87%E6%A1%A3)
 
 
 
-## 视频和文档链接
-- [Alpha阶段视频](https://www.bilibili.com/video/BV1Lz411z7D6/)
+## videos
+- [Alpha](https://www.bilibili.com/video/BV1Lz411z7D6/)
 
-- [Beta阶段视频](https://www.bilibili.com/video/BV1Kk4y1r74N/)
+- [Beta](https://www.bilibili.com/video/BV1Kk4y1r74N/)
