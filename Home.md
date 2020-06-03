@@ -6,6 +6,7 @@
 
 ## 目录
 - [项目介绍](https://github.com/BUAANameNotFound/OCR-Form-Tools/wiki/%E9%A1%B9%E7%9B%AE%E4%BB%8B%E7%BB%8D)
+- [Introduction](https://github.com/BUAANameNotFound/OCR-Form-Tools/wiki/Introduction)
 - [项目流程说明](https://github.com/BUAANameNotFound/OCR-Form-Tools/wiki/%E9%A1%B9%E7%9B%AE%E6%B5%81%E7%A8%8B%E8%AF%B4%E6%98%8E)
 - [Alpha阶段发布声明](https://github.com/BUAANameNotFound/OCR-Form-Tools/wiki/Alpha%E9%98%B6%E6%AE%B5%E5%8F%91%E5%B8%83%E5%A3%B0%E6%98%8E)
 - [Alpha阶段测试报告](https://github.com/BUAANameNotFound/OCR-Form-Tools/wiki/Alpha%E9%98%B6%E6%AE%B5%E6%B5%8B%E8%AF%95%E6%8A%A5%E5%91%8A)
