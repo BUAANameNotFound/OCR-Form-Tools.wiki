@@ -23,8 +23,18 @@ One of our main functions is to generate form data, generating large Numbers of 
    This function is mainly aimed at the needs of researchers.
 
 2. As mentioned above, users need to mark each form of training with a good training model. We think this is an unfriendly design for users, so we make great modifications and supplements in this aspect, realizing two brand-new training methods and greatly simplifying users' work.
-   - [Blank template mode]()
-   - [Entity recognition mode]()
+   - Blank template mode: 
+      - upload one template pdf file with no data.
+      - label boxes with a selected attribution for pdf file (only once)
+      - generate data
+      - train
+      - predict
+   - Entity recognition mode:
+      - upload five pdf files with data
+      - train
+      - predict
+   The first mode can also generate form data.
+   The second mode only train with no generate.
 
    At this stage of the project, users can be extended to students and professionals. If there is a large number of forms to be processed, you can use it with a simple training process, and then deal with a large number of forms
 3. Make the prediction of the model into batch prediction, and provide the data collation and visual processing of the prediction results
