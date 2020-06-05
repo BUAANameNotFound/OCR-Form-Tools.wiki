@@ -11,20 +11,22 @@ The main function of the original project is:
 There are several reasons for this:
 
 - General form recognition tools generally recognize the form as a whole. In order to use the identified data, it is often necessary to manually process the noise data
-- As a recognized object, a form has a certain uniqueness in its data -- ** users tend to only care about some fields in it, rather than the entire form **
+- As a recognized object, a form has a certain uniqueness in its data -- **users tend to only care about some fields in it, rather than the entire form**
 - Form recognition and OCR recognition is a certain gap, not completely consistent
 
-Note that there is a **training** process, which does not seem to be a convenient tool, and users will feel the inconvenience of operation.
+The **training** process makes the tool a inconvenient tool because of the complex operation.
 Therefore, our development is mainly aimed at this change!
 
-1. Training requires data, which in reality is often private and difficult to obtain, so data largely determines the outcome of training.
+1. Training requires data, which in reality is often private and difficult to obtain, and data indeed determines the outcome of training.
 One of our main functions is to generate form data, generating large Numbers of forms based on user-supplied templates and annotation information.
 
    This function is mainly aimed at the needs of researchers.
 
 2. As mentioned above, users need to mark each form of training with a good training model. We think this is an unfriendly design for users, so we make great modifications and supplements in this aspect, realizing two brand-new training methods and greatly simplifying users' work.
-   
-   At this stage of the project, users can be extended to students and professionals. If there is a large number of forms to be processed, you can use it with a simple ** * training process, and then deal with a large number of forms
+   - [Blank template mode]()
+   - [Entity recognition mode]()
+
+   At this stage of the project, users can be extended to students and professionals. If there is a large number of forms to be processed, you can use it with a simple training process, and then deal with a large number of forms
 3. Make the prediction of the model into batch prediction, and provide the data collation and visual processing of the prediction results
    
    This function is also for the user service of a large number of forms. Batch prediction can reduce the user's burden of use. The collation of results is convenient for export and use.
